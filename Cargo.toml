@@ -1,0 +1,32 @@
+[package]
+name = "agent-toolprint"
+version = "0.1.0"
+edition = "2021"
+authors = ["Vlad Bordei <bordeivlad@gmail.com>"]
+description = "Double-signed receipts for AI-agent tool invocations — DSSE + JCS + Ed25519, verifiable offline (Rust port of @p-vbordei/agent-toolprint)"
+license = "Apache-2.0"
+repository = "https://github.com/p-vbordei/agent-toolprint-rs"
+homepage = "https://github.com/p-vbordei/agent-toolprint-rs"
+documentation = "https://docs.rs/agent-toolprint"
+readme = "README.md"
+keywords = ["agent", "dsse", "ed25519", "did-key", "receipts"]
+categories = ["cryptography", "authentication"]
+
+[dependencies]
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+bs58 = "0.5"
+chrono = { version = "0.4", default-features = false, features = ["std", "serde", "clock"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+serde_jcs = "0.1"
+thiserror = "1.0"
+once_cell = "1.19"
+regex = "1.10"
+async-trait = "0.1"
+uuid = { version = "1.10", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
