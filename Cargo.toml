@@ -30,3 +30,7 @@ uuid = { version = "1.10", features = ["v4"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "quickstart"
+path = "examples/quickstart.rs"
